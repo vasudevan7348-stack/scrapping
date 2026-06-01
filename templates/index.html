@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVault — IMDb Top 250</title>
+    <!-- Google Fonts specified by user -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=League+Gothic&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Intro Video Overlay (landscape, fills the screen) -->
+    <div class="video-container" id="video-overlay">
+        <video id="intro-video" autoplay muted playsinline>
+            <source src="{{ url_for('static', filename='intro.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- Main White Page Dashboard (reveals after video ends) -->
+    <div class="dashboard hidden" id="dashboard-container">
+        
+        <!-- Position 1: Title (Top Left) -->
+        <header class="title-section">
+            <h1 class="league-gothic-title">TOP 250 imdb rated movies</h1>
+            <span class="live-badge">LIVE</span>
+        </header>
+
+        <!-- Top Right (reserved) -->
+        <div class="top-right-section"></div>
+
+        <!-- Position 4: Left Info Panel (Description, Director, Budget, etc.) -->
+        <section class="info-section">
+            <div class="info-card">
+                <h2 id="movie-title" class="cinzel-title">The Shawshank Redemption</h2>
+                
+                <div class="attributes-grid">
+                    <div class="attr-item">
+                        <span class="attr-label">DIRECTOR</span>
+                        <span id="movie-director" class="orbitron-text">Frank Darabont</span>
+                    </div>
+                    <div class="attr-item">
+                        <span class="attr-label">IMDb RATING</span>
+                        <span id="movie-rating" class="orbitron-text">⭐ 9.3</span>
+                    </div>
+                    <div class="attr-item">
+                        <span class="attr-label">BUDGET</span>
+                        <span id="movie-budget" class="orbitron-text">$25,000,000</span>
+                    </div>
+                    <div class="attr-item">
+                        <span class="attr-label">YEAR</span>
+                        <span id="movie-year" class="orbitron-text">1994</span>
+                    </div>
+                </div>
+
+                <div class="description-block">
+                    <span class="attr-label">STORYLINE</span>
+                    <p id="movie-description" class="orbitron-description">Over the course of several years, two convicts form a friendship, seeking consolation and, eventually, redemption through basic compassion.</p>
+                </div>
+
+                <!-- Navigation Controls to cycle through movies -->
+                <div class="nav-controls">
+                    <button id="prev-btn" class="nav-arrow">← PREV</button>
+                    <button id="next-btn" class="nav-arrow">NEXT →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Position 5: Center Movie Banner & Orange Region for Extra Details -->
+        <section class="banner-section">
+            <div class="banner-wrapper">
+                <img id="movie-poster" src="" alt="Movie Banner">
+                <div class="banner-shadow"></div>
+            </div>
+            
+            <!-- Orange Region: Extra Cinema Details -->
+            <div class="extra-details-container">
+                <div class="extra-detail-box">
+                    <span class="extra-detail-label">GENRES</span>
+                    <span id="movie-genres" class="extra-detail-value">Drama</span>
+                </div>
+                <div class="extra-detail-box">
+                    <span class="extra-detail-label">RUNTIME</span>
+                    <span id="movie-runtime" class="extra-detail-value">142 min</span>
+                </div>
+                <div class="extra-detail-box">
+                    <span class="extra-detail-label">IMDB VOTES</span>
+                    <span id="movie-votes" class="extra-detail-value">2,850,000</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Position 2: Right Position Number Badge & Instructions -->
+        <section class="rank-section">
+            <div class="rank-badge-container">
+                <!-- Blue Shaded Area: Text-only instruction (no border) -->
+                <span class="arrow-instruction-text">use arrow keys to change</span>
+                <span class="rank-label">RANK</span>
+                <div id="movie-rank" class="league-gothic-rank">1st</div>
+                <!-- Buttons below rank -->
+                <div class="rank-buttons-group">
+                    <button id="see-list-btn" class="list-view-btn">SEE LIST VIEW</button>
+                    <button id="download-btn" class="list-view-btn">DOWNLOAD FILE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Yellow Area: Extended Cinematic Description (Bottom Center & Right) -->
+        <section class="extended-description-section">
+            <span class="attr-label">CINEMATIC LEGACY & ANALYTICAL REVIEW</span>
+            <p id="movie-extended-desc" class="extended-description-text">This film stands as one of the ultimate landmarks in film history, highly acclaimed for its screenplay, exceptional character growth, and masterclass direction.</p>
+        </section>
+
+        <!-- Position 6: Bottom Right Credits -->
+        <footer class="credits-section">
+            <span class="credits-text">made by vasu</span>
+        </footer>
+
+    </div>
+
+    <!-- List View (scrollable grid of all banners, hidden by default) -->
+    <div class="list-view-container hidden" id="list-view-container">
+        <div class="list-view-header">
+            <h1 class="league-gothic-title">TOP 250 imdb rated movies</h1>
+            <span class="live-badge">LIVE</span>
+            <button id="back-to-detail-btn" class="list-view-btn">← BACK TO DETAIL</button>
+        </div>
+        <div class="list-view-grid" id="list-view-grid">
+            <!-- JS will populate poster cards here -->
+        </div>
+    </div>
+
+    <!-- Inject movie data as JSON safe global object -->
+    <script>
+        window.MOVIE_DATA = {{ movies | tojson | safe }};
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

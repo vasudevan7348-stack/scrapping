@@ -1,0 +1,641 @@
+/* ==========================================================================
+   RESET & GLOBAL VALUES
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-family: "Google Sans Flex", sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   VIDEO INTRO OVERLAY
+   ========================================================================== */
+.video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1s;
+}
+
+.video-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   MAIN DASHBOARD
+   ========================================================================== */
+.dashboard {
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    grid-template-rows: 80px 1.4fr 120px 50px;
+    padding: 10px 40px;
+    position: relative;
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+}
+
+.dashboard.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- Position 1: Title Section (Top Left) --- */
+.title-section {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.league-gothic-title {
+    font-family: "League Gothic", sans-serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #111111;
+    line-height: 1;
+}
+
+.live-badge {
+    background-color: #ff3838;
+    color: #ffffff;
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* --- Position 3: Search Section (Top Middle) --- */
+.search-section {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 30px;
+    padding: 8px 20px;
+    width: 320px;
+    transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+    border-color: #111111;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    width: 360px;
+}
+
+.search-icon {
+    font-size: 1rem;
+    margin-right: 10px;
+    opacity: 0.6;
+}
+
+#movie-search {
+    border: none;
+    background: none;
+    outline: none;
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.85rem;
+    color: #111111;
+    width: 100%;
+}
+
+/* Search Dropdown styling */
+.search-dropdown {
+    position: absolute;
+    top: 75px;
+    width: 360px;
+    max-height: 250px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    overflow-y: auto;
+    z-index: 50;
+}
+
+.search-dropdown.hidden {
+    display: none;
+}
+
+.dropdown-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: "Google Sans Flex", sans-serif;
+    transition: background 0.2s;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.dropdown-item:hover {
+    background: #f5f5f7;
+}
+
+/* --- Position 4: Left Info Section --- */
+.info-section {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 20px;
+}
+
+.info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cinzel-title {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #111111;
+}
+
+.attributes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 20px 0;
+}
+
+.attr-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.attr-label {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: #888888;
+    font-weight: 600;
+}
+
+.orbitron-text {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #222222;
+}
+
+.description-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.orbitron-description {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #555555;
+    font-weight: 400;
+}
+
+.nav-controls {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.nav-arrow {
+    background: none;
+    border: 1px solid #111111;
+    color: #111111;
+    padding: 8px 20px;
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.nav-arrow:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+/* --- Position 2 (Yellow Area): SEE LIST VIEW (Top Right) --- */
+.top-right-section {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.list-view-btn {
+    background: none;
+    border: 1px solid #111111;
+    color: #111111;
+    padding: 8px 20px;
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    /* Curved border matching navigation arrows */
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.list-view-btn:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+/* --- Position 5: Center Banner Section --- */
+.banner-section {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Moved upwards! */
+    align-items: center;
+    gap: 16px;
+    margin-top: -15px;
+    /* Shifting higher to meet red line level */
+}
+
+.banner-wrapper {
+    position: relative;
+    width: 65%;
+    max-width: 250px;
+    aspect-ratio: 2/3;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    background: #f0f0f0;
+}
+
+.banner-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-shadow {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+}
+
+/* Orange Region: Extra Cinema Details below the banner */
+.extra-details-container {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 0;
+}
+
+.extra-detail-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: 1px solid #111111;
+    padding: 8px 16px;
+    border-radius: 4px;
+    /* Curved border matching nav-arrow style */
+    min-width: 100px;
+}
+
+.extra-detail-label {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    color: #ff6b35;
+    /* Orange region visual tag color */
+    font-weight: 700;
+}
+
+.extra-detail-value {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #333333;
+}
+
+/* --- Position 2: Right Rank Section (Moved UP and LEFT to fit Red Box) --- */
+.rank-section {
+    grid-column: 3;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    /* Shifts upwards */
+    padding-top: 15px;
+    margin-left: -40px;
+    /* Shifts left closer to banner */
+}
+
+.rank-badge-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Blue Shaded Area: Text only (no border) */
+.arrow-instruction-text {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #888888;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.rank-label {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    color: #888888;
+    font-weight: 700;
+}
+
+.league-gothic-rank {
+    font-family: "League Gothic", sans-serif;
+    font-size: 11rem;
+    font-weight: 400;
+    line-height: 0.85;
+    color: #111111;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.league-gothic-rank:hover {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+
+/* Buttons below rank badge */
+.rank-buttons-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+    align-items: center;
+}
+
+/* Yellow Area: Extended Cinematic Description (Row 3, spanning middle and right columns) */
+.extended-description-section {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    max-width: 650px;
+}
+
+.extended-description-text {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #444444;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+/* --- Position 6: Bottom Right Credits (Moved to Row 4) --- */
+.credits-section {
+    grid-column: 3;
+    grid-row: 4;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.credits-text {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #888888;
+}
+
+/* ==========================================================================
+   LIST VIEW (scrollable grid of all movie banners)
+   ========================================================================== */
+.list-view-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 90;
+    overflow-y: auto;
+    padding: 30px 40px;
+}
+
+.list-view-container.hidden {
+    display: none;
+}
+
+.list-view-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    position: sticky;
+    top: 0;
+    background-color: #ffffff;
+    padding: 10px 0;
+    z-index: 10;
+}
+
+.list-view-header .list-view-btn {
+    margin-left: auto;
+}
+
+.list-view-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 24px;
+    padding-bottom: 40px;
+}
+
+.list-poster-card {
+    cursor: pointer;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f0f0f0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.list-poster-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.list-poster-card img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+}
+
+.list-poster-info {
+    padding: 10px 12px;
+    background: #ffffff;
+}
+
+.list-poster-rank {
+    font-family: "League Gothic", sans-serif;
+    font-size: 0.85rem;
+    color: #888888;
+    letter-spacing: 1px;
+}
+
+.list-poster-title {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #111111;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.list-poster-rating {
+    font-family: "Google Sans Flex", sans-serif;
+    font-size: 0.75rem;
+    color: #888888;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+        overflow-y: auto;
+        padding: 20px;
+        gap: 30px;
+    }
+
+    .title-section,
+    .search-section,
+    .info-section,
+    .banner-section,
+    .rank-section,
+    .credits-section {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .credits-section {
+        margin-top: 20px;
+    }
+
+    .league-gothic-rank {
+        font-size: 8rem;
+    }
+}
+
+/* Hide number input spinners for Rank input */
+#rank-direct-input::-webkit-outer-spin-button,
+#rank-direct-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#rank-direct-input {
+    -moz-appearance: textfield;
+    caret-color: #111111;
+}
+
+#rank-direct-input::selection {
+    background: transparent;
+    color: inherit;
+}
+
+#rank-direct-input::-moz-selection {
+    background: transparent;
+    color: inherit;
+}
+
+#rank-direct-input:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
